@@ -74,10 +74,7 @@
           sermon.videoUrl
         )}" class="link-underline" target="_blank" rel="noopener noreferrer">Watch this Sermon Now</a>`
       : "";
-    const dateLabel = formatDate(sermon.date);
-    const metaLine = dateLabel
-      ? `${escapeHTML(sermon.church)} &middot; ${escapeHTML(sermon.location)} &middot; ${escapeHTML(dateLabel)}`
-      : `${escapeHTML(sermon.church)} &middot; ${escapeHTML(sermon.location)}`;
+    const metaLine = `${escapeHTML(sermon.church)} &middot; ${escapeHTML(sermon.location)}`;
     return `
       <article class="sermon-item">
         <img src="${escapeHTML(sermon.image)}" alt="${escapeHTML(
