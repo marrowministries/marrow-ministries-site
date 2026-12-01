@@ -74,7 +74,10 @@
           sermon.videoUrl
         )}" class="link-underline" target="_blank" rel="noopener noreferrer">Watch this Sermon Now</a>`
       : "";
-    const metaLine = `${escapeHTML(sermon.church)} &middot; ${escapeHTML(sermon.location)}`;
+    const dateLabel = formatDate(sermon.date);
+    const metaLine = dateLabel
+      ? `${escapeHTML(sermon.church)} &middot; ${escapeHTML(sermon.location)} &middot; ${escapeHTML(dateLabel)}`
+      : `${escapeHTML(sermon.church)} &middot; ${escapeHTML(sermon.location)}`;
     return `
       <article class="sermon-item">
         <img src="${escapeHTML(sermon.image)}" alt="${escapeHTML(
@@ -112,15 +115,23 @@
     const imgClass = isBook ? "resource-item-book" : "resource-item-square";
     const width = 165;
     const height = isBook ? 264 : 165;
+    const img = resource.image
+      ? `<img src="${escapeHTML(resource.image)}" alt="${escapeHTML(
+          resource.title
+        )}" width="${width}" height="${height}" class="${imgClass}">`
+      : "<div></div>";
+    const link = resource.videoUrl
+      ? `&nbsp;&nbsp;<a href="${escapeHTML(
+          resource.videoUrl
+        )}" class="link-underline" target="_blank" rel="noopener noreferrer">Watch this Video Now</a>`
+      : "";
     return `
       <article class="resource-item">
-        <img src="${escapeHTML(resource.image)}" alt="${escapeHTML(
-      resource.title
-    )}" width="${width}" height="${height}" class="${imgClass}">
+        ${img}
         <div>
           <h3>${escapeHTML(resource.title)}</h3>
           <p class="resource-author">by ${escapeHTML(resource.author)}</p>
-          <p>${escapeHTML(resource.description)}</p>
+          <p>${escapeHTML(resource.description)}${link}</p>
         </div>
       </article>
     `;
