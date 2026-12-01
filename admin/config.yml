@@ -58,7 +58,7 @@ collections:
     extension: "json"
     summary: "{{title}}"
     fields:
-      - { label: "Cover Image", name: "image", widget: "image" }
+      - { label: "Cover Image", name: "image", widget: "image", required: false, hint: "Optional. Leave blank for a video-only resource." }
       - label: "Cover Shape"
         name: "coverType"
         widget: "select"
@@ -68,3 +68,4 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Author", name: "author", widget: "string", default: "Tim Marrow" }
       - { label: "Description", name: "description", widget: "text" }
+      - { label: "Video URL", name: "videoUrl", widget: "string", required: false, hint: "Link to YouTube, Vimeo, Facebook, etc. Leave blank if no video." }
